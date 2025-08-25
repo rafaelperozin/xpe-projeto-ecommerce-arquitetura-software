@@ -1,0 +1,19 @@
+graph TD
+    subgraph "Diagrama de Contexto"
+        A[<b>Usuário Final / Cliente</b><br/>Compra produtos através do<br/>frontend web]
+        B[<b>Parceiros da Empresa</b><br/>Consomem dados de produtos,<br/>clientes e pedidos via API]
+        C[<b>Sistema de E-commerce</b><br/>Plataforma de vendas online que<br/>gerencia produtos, pedidos e clientes.]
+        D[<b>Sistema de Pagamentos</b><br/>ex: Stripe<br/>Processa transações de<br/>cartão de crédito e outros meios.]
+        E[<b>Cloudflare</b><br/>Proxy reverso para segurança<br/>WAF, DDoS<br/>e performance como CDN]
+        F[<b>Serviço de Email</b><br/>Envia notificações transacionais<br/>confirmação de pedido, etc.]
+        G[<b>Sistemas de Monitoramento</b><br/>Datadog, Sentry<br/>Coleta métricas, logs e<br/>rastreia erros da aplicação.]
+
+        A -- "Usa" --> C
+        B -- "Consome API" --> C
+        C -- "Processa pagamentos com" --> D
+        E -- "Protege e acelera" --> C
+        C -- "Envia emails via" --> F
+        C -- "Envia dados para" --> G
+    end
+
+    style C fill:#1f77b4,stroke:#000,stroke-width:2px,color:#fff

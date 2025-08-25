@@ -1,0 +1,39 @@
+classDiagram
+    direction LR
+
+    class ProductController {
+        -productService: ProductService
+        +create(req, res): Promise~void~
+        +update(req, res): Promise~void~
+        +findById(req, res): Promise~void~
+        +list(req, res): Promise~void~
+    }
+
+    class ProductService {
+        -productRepository: ProductRepository
+        +create(productData): Promise~Product~
+        +update(id, productData): Promise~Product~
+        +findById(id): Promise~Product~
+        +list(filters, pagination): Promise~PagedResult~
+    }
+
+    class ProductRepository {
+        -dbClient: PostgreSQLClient
+        +create(product): Promise~Product~
+        +update(id, product): Promise~Product~
+        +findById(id): Promise~Product~
+        +find(filters, pagination): Promise~Array~Product~~
+        +count(filters): Promise~number~
+    }
+
+    class Product {
+        <<Model>>
+        id: number
+        name: string
+        price: number
+        description: string
+    }
+
+    ProductController "1" -- "1" ProductService : uses
+    ProductService "1" -- "1" ProductRepository : uses
+    ProductRepository "1" -- "n" Product : manages

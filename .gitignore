@@ -1,0 +1,5 @@
+# Arquivos e pastas a serem ignorados pelo Git
+# Devem ser adicionados aqui arquivos e pastas que não devem ser versionados
+node_modules/
+dist/
+# .env

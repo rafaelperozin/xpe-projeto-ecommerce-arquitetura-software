@@ -1,0 +1,7 @@
+# Configurações do Docker Compose
+#
+# Responsável por definir as configurações  do ambiente Docker dos containers de
+# banco de dados, elasticsearch, etc. Ele orquestra a criação e gestão desses containers,
+# garantindo que todos os serviços necessários estejam disponíveis e configurados
+# corretamente.
+#

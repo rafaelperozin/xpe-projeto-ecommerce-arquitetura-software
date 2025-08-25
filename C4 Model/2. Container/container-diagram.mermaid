@@ -1,0 +1,37 @@
+flowchart TD
+ subgraph subGraph0["Sistema de E-commerce"]
+        Frontend["<b>Aplicação Web - Frontend</b><br>Next.js - SSR<br>Interface com o usuário final.<br>Renderização no lado do servidor."]
+        API["<b>API REST - Backend</b><br>Node.js com Express<br>Monolith First - MVC.<br>Serve o frontend e a API para parceiros."]
+        DB["<b>Banco de Dados</b><br>PostgreSQL<br>Armazena dados relacionais de<br>produtos, clientes e pedidos."]
+        Cache["<b>Cache</b><br>Redis<br>Armazena em memória produtos<br>mais acessados para performance."]
+        Queue["<b>Fila de Mensagens</b><br>ex: RabbitMQ, SQS<br>Gerencia tarefas assíncronas<br>como processar pedidos e enviar emails."]
+        Search["<b>Motor de Busca</b><br>Elasticsearch<br>Indexa dados para permitir<br>buscas complexas e rápidas."]
+        Storage["<b>Object Storage</b><br>ex: AWS S3<br>Armazena arquivos estáticos,<br>como imagens e vídeos de produtos."]
+        ImgOpt["<b>Otimizador de Imagens</b><br>ex: Cloudinary<br>Processa e entrega imagens<br>otimizadas para o frontend."]
+  end
+ subgraph Externos["Externos"]
+        User["<b>Usuário Final</b>"]
+        Partners["<b>Parceiros</b>"]
+        Cloudflare["<b>Cloudflare</b>"]
+        Payment["<b>Stripe</b><br>Pagamentos"]
+        EmailSvc["<b>Serviço de Email</b><br>Notificações"]
+  end
+    Frontend -- Faz chamadas API (HTTPS) --> API
+    API -- Lê/Escreve --> DB & Cache
+    API -- Publica/Consome mensagens --> Queue
+    Queue -- Dispara tarefas --> API
+    API -- Indexa/Consulta dados --> Search
+    API -- Gerencia metadados --> Storage
+    Frontend -- Busca imagens otimizadas --> ImgOpt
+    API -- Envia imagens originais --> Storage
+    Storage -- Fornece imagens --> ImgOpt
+    User -- Acessa via --> Cloudflare
+    Partners -- Acessa via --> Cloudflare
+    Cloudflare -- Encaminha tráfego do Site --> Frontend
+    Cloudflare -- Encaminha tráfego --> API
+    API -- "Comunica-se com" --> Payment
+    API -- Envia emails via --> EmailSvc
+
+    style API fill:#1f77b4,stroke:#000,stroke-width:2px,color:#fff
+
+

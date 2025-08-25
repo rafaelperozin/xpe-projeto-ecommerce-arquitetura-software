@@ -1,0 +1,22 @@
+graph TD
+    subgraph "Contêiner: API REST - Node.js"
+        Controller[<b>Product Controller</b><br/>Recebe requisições HTTP para /products.<br/>Valida entradas: query, body<br/>e orquestra o fluxo da requisição.]
+        Service[<b>Product Service</b><br/>Contém a lógica de negócio.<br/>Processa os dados, aplica regras<br/>e formata a resposta.]
+        Repository[<b>Product Repository / Model</b><br/>Responsável pela comunicação<br/>direta com o banco de dados.<br/>Abstrai as queries SQL.]
+        Router[<b>Router - Express</b><br/>Mapeia as rotas ex: GET /products<br/>para os métodos do Controller correspondente.]
+
+        Router -- "Invoca método em" --> Controller
+        Controller -- "Chama" --> Service
+        Service -- "Utiliza" --> Repository
+        Repository -- "Acessa - Leitura e Escrita" --> DB[(<b>PostgreSQL</b>)]
+    end
+
+    subgraph "Usuários da API"
+        Frontend[<b>Aplicação Web</b>]
+        Partners[<b>Parceiros</b>]
+    end
+
+    Frontend -- "GET / POST / PUT /products" --> Router
+    Partners -- "GET / POST / PUT /products" --> Router
+
+    style Controller fill:#1f77b4,stroke:#000,stroke-width:2px,color:#fff
